@@ -52,7 +52,7 @@ rwildcard = $(foreach d,$(wildcard $1*),$(call rwildcard,$d/,$2) $(filter $(subs
 SOURCES     := $(call rwildcard,$(SRC_DIR)/,*.c)
 OBJECTS     := $(SOURCES:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 LIB_OBJECTS := $(filter-out $(OBJ_DIR)/main.o,$(OBJECTS))
-LIB_FILE    := $(BUILD_DIR)/libasscore.a
+LIB_FILE    := $(BUILD_DIR)/lib.a
 
 # Test program (everything in tests/, includes the test main)
 TEST_SRC    := $(call rwildcard,$(TEST_DIR)/,*.c)
@@ -89,7 +89,7 @@ test: $(TEST_TARGET)
 	$(call RUN,$(TEST_TARGET))
 
 vars:
-	@echo Platform: $(PLATFORM) (host: $(HOST))
+	@echo Platform: $(PLATFORM) \(host: $(HOST)\)
 	@echo Lib objects: $(LIB_OBJECTS)
 	@echo Test objects: $(TEST_OBJ)
 
