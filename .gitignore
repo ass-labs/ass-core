@@ -1,0 +1,7 @@
+/build
+/obj
+
+/compile_flags.txt
+/.clang-format
+
+/archive
