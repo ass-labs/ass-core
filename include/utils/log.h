@@ -2,6 +2,12 @@
 #define __UTILS_LOG_H__
 
 #include <stdarg.h>
+#include <stdio.h>
+
+void vfprint(FILE *file, char const *fmt, va_list args);
+void fprint(FILE *file, char const *fmt, ...);
+void vfprintln(FILE *file, char const *fmt, va_list args);
+void fprintln(FILE *file, char const *fmt, ...);
 
 void vprint(char const *fmt, va_list args);
 void print(char const *fmt, ...);

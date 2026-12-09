@@ -1,5 +1,6 @@
 /build
 /obj
+/tests
 
 /compile_flags.txt
 /.clang-format
