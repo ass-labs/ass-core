@@ -51,7 +51,8 @@ eq_decl(string_t);
 
 #define vec_list_enum(T) T##_vec_list_enum
 #define decl_str_vec_list_enum                                                 \
-    void string_t_vec_list_enum(vec(string_t) * vec, string_t * out)
+    void string_t_vec_list_enum(vec(string_t) * vec, string_t * out,           \
+                                char const *conj)
 #define def_str_vec_list_enum                                                  \
     decl_str_vec_list_enum                                                     \
     {                                                                          \
@@ -67,7 +68,8 @@ eq_decl(string_t);
                                                                                \
         vec_for_each(string_t, str, (*vec), {                                  \
             bool is_last = i == vec->len - 1;                                  \
-            string_appendf(out, "%s%s%s", is_last ? "and " : "", str->data,    \
+            string_appendf(out, "%s%s%s%s", is_last ? conj : "",               \
+                           is_last ? " " : "", str->data,                      \
                            is_last ? "" : ", ");                               \
         });                                                                    \
     }
