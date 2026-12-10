@@ -74,7 +74,8 @@ void dprint(char const *fmt, ...) { base_print(vdprint) }
 void vdprintln(char const *fmt, va_list args)
 {
     vdprint(fmt, args);
-    fprintf(stderr, "\n");
+    if (__DEBUG)
+        fprintf(stderr, "\n");
 }
 
 void dprintln(char const *fmt, ...) { base_print(vdprintln) }
