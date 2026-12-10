@@ -2,6 +2,7 @@
 #define __UTILS_LOG_H__
 
 #include <stdarg.h>
+#include <stdbool.h>
 #include <stdio.h>
 
 void vfprint(FILE *file, char const *fmt, va_list args);
@@ -18,6 +19,8 @@ void veprint(char const *fmt, va_list args);
 void eprint(char const *fmt, ...);
 void veprintln(char const *fmt, va_list args);
 void eprintln(char const *fmt, ...);
+
+extern bool __DEBUG;
 
 void vdprint(char const *fmt, va_list args);
 void dprint(char const *fmt, ...);

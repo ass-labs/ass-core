@@ -4,7 +4,12 @@
 #include "collection/vec.h"
 #include "string/string.h"
 
-#include "string.h"
+#if defined(_MSC_VER)
+#include <BaseTsd.h>
+typedef SSIZE_T ssize_t;
+#else
+#include <sys/types.h>
+#endif
 
 typedef char_slice_t string_slice_t;
 declare_vec(string_slice_t);
