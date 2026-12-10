@@ -21,9 +21,10 @@ string_slice_t to_slice(string_t const *s)
     return as_slicen(s->data, s->len);
 }
 
-size_t string_slice_cmp(string_slice_t a, string_slice_t b)
+ssize_t string_slice_cmp(string_slice_t a, string_slice_t b)
 {
-    return strncmp(a.data, b.data, a.n);
+    return a.n == b.n ? strncmp(a.data, b.data, a.n)
+                      : (ssize_t)a.n - (ssize_t)b.n;
 }
 
 vec(string_slice_t) string_slice_split(string_slice_t slice, char const *delim)
