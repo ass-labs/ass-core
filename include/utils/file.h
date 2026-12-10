@@ -8,6 +8,7 @@
 #include "string/string.h"
 
 #ifdef _WIN32
+#include <ctype.h>
 #define CHAR_EQ(a, b)                                                          \
     (tolower((unsigned char)(a)) == tolower((unsigned char)(b)))
 #else
