@@ -49,4 +49,29 @@ declare_vec(string_t);
 hasher_decl(string_t);
 eq_decl(string_t);
 
+#define vec_list_enum(T) T##_vec_list_enum
+#define decl_str_vec_list_enum                                                 \
+    void string_t_vec_list_enum(vec(string_t) * vec, string_t * out)
+#define def_str_vec_list_enum                                                  \
+    decl_str_vec_list_enum                                                     \
+    {                                                                          \
+        string_init_wcap(out, 8);                                              \
+        if (vec->len == 0)                                                     \
+            return;                                                            \
+        if (vec->len == 1)                                                     \
+        {                                                                      \
+            string_t const *first = vec_get(string_t)(vec, 0);                 \
+            string_assign(out, first->data);                                   \
+            return;                                                            \
+        }                                                                      \
+                                                                               \
+        vec_for_each(string_t, str, (*vec), {                                  \
+            bool is_last = i == vec->len - 1;                                  \
+            string_appendf(out, "%s%s%s", is_last ? "and " : "", str->data,    \
+                           is_last ? "" : ", ");                               \
+        });                                                                    \
+    }
+
+decl_str_vec_list_enum;
+
 #endif
