@@ -7,7 +7,7 @@
 #include "string/string.h"
 #include "utils/numeric.h"
 
-def_str_vec_list_enum;
+def_str_vec_funcs;
 
 char *strndup(const char *s, size_t n)
 {

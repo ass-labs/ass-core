@@ -72,6 +72,36 @@ eq_decl(string_t);
         });                                                                    \
     }
 
-decl_str_vec_list_enum;
+#define vec_join(T) T##_vec_join
+#define decl_str_vec_join                                                      \
+    void string_t_vec_join(vec(string_t) * vec, string_t * out, char const *sep)
+#define def_str_vec_join                                                       \
+    decl_str_vec_join                                                          \
+    {                                                                          \
+        string_init_wcap(out, 8);                                              \
+        if (vec->len == 0)                                                     \
+            return;                                                            \
+        if (vec->len == 1)                                                     \
+        {                                                                      \
+            string_t const *first = vec_get(string_t)(vec, 0);                 \
+            string_assign(out, first->data);                                   \
+            return;                                                            \
+        }                                                                      \
+                                                                               \
+        vec_for_each(string_t, str, (*vec), {                                  \
+            bool is_between = i > 0 && i <= vec->len - 1;                      \
+            string_appendf(out, "%s%s", is_between ? sep : "", str->data);     \
+        });                                                                    \
+    }
+
+#define decl_str_vec_funcs                                                     \
+    decl_str_vec_list_enum;                                                    \
+    decl_str_vec_join;
+
+#define def_str_vec_funcs                                                      \
+    def_str_vec_list_enum;                                                     \
+    def_str_vec_join;
+
+decl_str_vec_funcs;
 
 #endif
