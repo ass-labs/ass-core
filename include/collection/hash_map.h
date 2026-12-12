@@ -2,6 +2,7 @@
 #define __CORE_COLLECTION_HASH_MAP_H__
 
 #include "utils/general.h"
+#include "utils/guard.h"
 
 #define REHASH_THRESHOLD 0.75
 
